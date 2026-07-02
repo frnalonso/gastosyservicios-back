@@ -35,7 +35,7 @@ class ServiciosController {
             console.error('Error al obtener los servicios con el último mes:', error);
             res.status(500).json({ error: 'Error al obtener los servicios con el último mes' });
         }
-    } 
+    }
 
 
 
@@ -50,6 +50,17 @@ class ServiciosController {
         }
     }
 
-};
+    async deleteServicio(req, res) {
+        try {
+            const id = req.params.id;
+            const deletedServicio = await serviciosService.delete(id);
+
+        } catch (error) {
+            console.error('Error al eliminar el servicio:', error);
+            res.status(500).json({ error: 'Error al eliminar el servicio' });
+        }
+    }
+
+    };
 
 export default new ServiciosController;

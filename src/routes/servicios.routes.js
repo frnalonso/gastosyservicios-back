@@ -6,6 +6,7 @@ const router = Router();
 
 router.get('/', serviciosController.getAllServicios);
 router.post('/', serviciosController.createServicio);
+router.delete('/:id', serviciosController.deleteServicio);
 router.get('/resumen', serviciosController.getServicioConUltimoMes);
 router.get('/pagos/:id', serviciomesesController.getServicioMesesById);
 router.get('/:id', serviciosController.getServicioMesesById);

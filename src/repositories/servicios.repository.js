@@ -29,6 +29,19 @@ class ServiciosRepository {
 
     }
 
+    async deleteServicio(id) {
+        try {
+            console.log("Se va eliminar el id: ", id );
+            const [result] = await db.query('DELETE FROM servicios WHERE id = ?', [id]);
+            if (result.affectedRows === 0) {
+                throw new Error('Servicio no encontrado');
+            }
+        } catch (error) {
+            console.error('Error al eliminar el servicio:', error);
+            throw error;
+        }
+    }
+
     async getServicioById(id) {
         try {
             const [rows] = await db.query('SELECT * FROM servicios WHERE id = ?', [id]);

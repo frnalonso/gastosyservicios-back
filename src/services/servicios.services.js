@@ -15,6 +15,11 @@ class ServiciosService {
         return response;
     }
 
+    async delete(id) {
+        const response = await serviciosRepository.deleteServicio(id);
+        return response;
+    }
+
     async findAllWithLasthMonth() {
         const response = await serviciosRepository.getServiciosAllWithLastMonth();
         return response;
@@ -24,6 +29,7 @@ class ServiciosService {
         const response= await serviciosRepository.getServicioById(id);
         return response;
     }
+
      
     
 
